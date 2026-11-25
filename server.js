@@ -21,7 +21,8 @@ if (fs.existsSync(envFile)) {
 
 const PORT = Number(process.env.PORT || 3000);
 const BASE_URL = (process.env.BASE_URL || `http://localhost:${PORT}`).replace(/\/$/, "");
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
+// Senha padrão do /admin; para trocar, defina ADMIN_PASSWORD (.env local ou Variables no Railway).
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "AMIGOSECRETO";
 const DRAW_DATE = process.env.DRAW_DATE || "2026-12-01";
 const ENTREGA_DATE = process.env.ENTREGA_DATE || "";
 // padrão: inscrições até o dia anterior ao sorteio
@@ -32,11 +33,6 @@ const OBS = process.env.OBS || "";
 const DATA_DIR = process.env.DATA_DIR || process.env.RAILWAY_VOLUME_MOUNT_PATH || __dirname;
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const DATA_FILE = path.join(DATA_DIR, "data.json");
-
-if (!ADMIN_PASSWORD) {
-  console.error("Defina ADMIN_PASSWORD antes de iniciar (no arquivo .env local, ou em Variables no Railway)."); 
-  process.exit(1);
-}
 
 /* ---------- armazenamento em arquivo JSON ---------- */
 function load() {

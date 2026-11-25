@@ -25,7 +25,7 @@ Os dados ficam no arquivo `data.json`, na pasta do projeto. Não apague esse arq
 | Variável | O que é |
 |---|---|
 | `BASE_URL` | Endereço público do site (vai no link do convite) |
-| `ADMIN_PASSWORD` | Senha da página /admin |
+| `ADMIN_PASSWORD` | Senha da página /admin. Padrão: `AMIGOSECRETO` |
 | `DRAW_DATE` | Data do sorteio, no formato AAAA-MM-DD (horário de São Paulo) |
 | `AUTO_SORTEIO` | `true` (padrão): sorteia e envia sozinho no dia. `false`: só pelo botão |
 | `AUTO_HORA` | Horário do sorteio automático, HH:MM (São Paulo). Padrão `09:00` |
