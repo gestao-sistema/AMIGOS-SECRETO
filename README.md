@@ -1,7 +1,13 @@
 # Amigo Secreto do Chinelo 🩴
 
 - **`/`**: página dos participantes (nome, e-mail e número do chinelo). Também serve como link geral para divulgar em grupo; quem se inscreve recebe um e-mail de confirmação.
-- **`/admin`**: página do organizador, protegida por senha (tela de login em `/login`). Por ela você envia os convites, acompanha quem se inscreveu e, a partir da data do sorteio, clica em **Sortear e enviar resultados**.
+- **`/admin`**: página do organizador, protegida por senha (tela de login em `/login`). Por ela você:
+  - divulga o link em grupo (mensagem pronta para WhatsApp ou para copiar);
+  - altera datas, horário, sorteio automático e a observação dos e-mails (vale na hora, sem reiniciar);
+  - envia convites por e-mail;
+  - adiciona, edita e remove inscritos;
+  - sorteia e, se precisar, **refaz o sorteio**: todos recebem o novo resultado com aviso para desconsiderar o anterior;
+  - depois do sorteio, **gera um link novo** para entrar mais gente (quem já está inscrito continua; o link antigo fica fechado). Quando terminar, **Sortear de novo e reenviar para todos** sorteia com todo mundo e envia os resultados.
 
 O sorteio não repete ninguém e ninguém tira a si mesmo. Cada pessoa recebe por e-mail o nome e o número do chinelo de quem tirou. O resultado não aparece na tela do organizador.
 
@@ -21,6 +27,8 @@ npm start
 Os dados ficam no arquivo `data.json`, na pasta do projeto. Não apague esse arquivo depois do sorteio, porque é ele que guarda o resultado.
 
 ## Configuração (.env)
+
+As datas, o horário, o sorteio automático e o `OBS` são só os valores iniciais. Depois que você salvar em **Datas e horário** no /admin, valem os da tela (gravados no `data.json`).
 
 | Variável | O que é |
 |---|---|

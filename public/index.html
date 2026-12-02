@@ -279,7 +279,9 @@ function tick(){
 }
 setInterval(tick, 1000);
 
-fetch("/api/info").then(r=>r.json()).then(i=>{
+// link novo de inscrição (depois do sorteio): /?r=codigo
+const R = new URLSearchParams(location.search).get("r") || "";
+fetch("/api/info?r=" + encodeURIComponent(R)).then(r=>r.json()).then(i=>{
   setDatas(i);
   $("when").dataset.sorteio = curta(i.dataSorteio);
   if(i.fimInscricaoISO){ alvo = new Date(i.fimInscricaoISO).getTime(); tick(); }
@@ -304,7 +306,7 @@ $("f").onsubmit = async e => {
   if(!/^\d{2}([\/\-]\d{2})?$/.test(chinelo)) return erro("Número da havaiana: use algo como 38 ou 37/38."), $("chinelo").focus();
   $("btn").disabled = true; $("btnTxt").textContent = "Enviando…";
   try{
-    const r = await fetch("/api/inscricao", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({nome, email, chinelo})});
+    const r = await fetch("/api/inscricao", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({nome, email, chinelo, r: R})});
     const j = await r.json();
     if(!r.ok) throw new Error(j.erro || "Erro ao enviar.");
     setDatas({dataSorteio:j.dataSorteio, dataInscricao:j.dataInscricao, dataEntrega:j.dataEntrega});

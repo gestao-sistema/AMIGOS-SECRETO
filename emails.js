@@ -49,13 +49,16 @@ function datas(linhas) {
   </table>`;
 }
 
-function resultado({ nome, amigo, chinelo, entregaBR, obs }) {
+function resultado({ nome, amigo, chinelo, entregaBR, obs, novo }) {
   return layout({
-    topo: "🥁",
-    titulo: "Rufem os tambores…<br>o sorteio saiu!",
+    topo: novo ? "🔁" : "🥁",
+    titulo: novo ? "Atenção:<br>o sorteio foi refeito!" : "Rufem os tambores…<br>o sorteio saiu!",
     corpo: `
       <p style="margin:0 0 14px;font-size:18px;">Olá, <b>${esc(nome)}</b>! 👋</p>
-      <p style="margin:0 0 22px;">Chegou o grande momento! O sorteio escolheu quem vai ganhar uma havaiana novinha de você:</p>
+      ${novo
+        ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px;"><tr><td style="background:${C.g100};border-radius:14px;padding:14px 16px;${FONT}font-size:15px;color:${C.black};">⚠️ <b>Desconsidere o e-mail anterior.</b> O sorteio precisou ser refeito e <b>vale só este resultado</b>.</td></tr></table>
+      <p style="margin:0 0 22px;">Este é o seu novo amigo secreto, quem vai ganhar uma havaiana novinha de você:</p>`
+        : `<p style="margin:0 0 22px;">Chegou o grande momento! O sorteio escolheu quem vai ganhar uma havaiana novinha de você:</p>`}
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center"
         style="background:${C.black};border-radius:18px;padding:28px 16px;">
         <div style="${FONT}font-size:12px;color:${C.g300};font-weight:600;letter-spacing:4px;">✨ VOCÊ TIROU ✨</div>
